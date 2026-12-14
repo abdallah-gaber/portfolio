@@ -47,15 +47,15 @@ class NusukProjectSpotlight extends StatelessWidget {
         Text('Nusuk Codes Hub', style: text.headlineMedium),
         const SizedBox(height: 12),
         Text(
-          'I built a community tool to browse Nusuk Challenge codes, '
-          'keep track of codes tried, and find published winner announcements.',
+          'I built a tool to browse 13,000+ community-shared Nusuk Challenge '
+          'codes, track progress, and view winner announcements in four languages.',
           style: text.bodyLarge?.copyWith(color: muted),
         ),
         const SizedBox(height: 10),
         Text(
-          'A Python pipeline validates and deduplicates community data for the '
-          'React and TypeScript site, which serves static snapshots and saves '
-          'progress in the browser.',
+          'A Python pipeline validates and deduplicates the catalog. The React '
+          'and TypeScript site serves static snapshots, saves progress locally, '
+          'and supports right-to-left layouts for Arabic and Urdu.',
           style: text.bodyMedium?.copyWith(color: muted),
         ),
         const SizedBox(height: 20),
@@ -64,13 +64,15 @@ class NusukProjectSpotlight extends StatelessWidget {
           runSpacing: 12,
           children: [
             _Metric(
-              value: '13K+',
-              label: 'community codes cataloged',
+              value: '5,202',
+              label: 'visitors',
+              period: '30 days to Dec 14, 2026',
               accent: accent,
             ),
             _Metric(
-              value: '4',
-              label: 'languages, including Arabic and Urdu RTL',
+              value: '~45K',
+              label: 'code copies',
+              period: 'Nov 1–Dec 14, 2026',
               accent: accent,
             ),
           ],
@@ -135,27 +137,26 @@ class _Metric extends StatelessWidget {
   const _Metric({
     required this.value,
     required this.label,
+    required this.period,
     required this.accent,
   });
 
   final String value;
   final String label;
+  final String period;
   final Color accent;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final muted = AppColors.secondaryText(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(value, style: text.headlineSmall?.copyWith(color: accent)),
-        Text(
-          label,
-          style: text.bodySmall?.copyWith(
-            color: AppColors.secondaryText(context),
-          ),
-        ),
+        Text(label, style: text.labelLarge?.copyWith(color: muted)),
+        Text(period, style: text.bodySmall?.copyWith(color: muted)),
       ],
     );
   }
