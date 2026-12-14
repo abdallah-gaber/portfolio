@@ -7,6 +7,7 @@ import '../../../core/utils/launch_url.dart';
 import '../../../shared/widgets/scroll_reveal.dart';
 import '../../../widgets/section_header.dart';
 import '../../../widgets/project_card.dart';
+import '../widgets/nusuk_project_spotlight.dart';
 
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
@@ -27,6 +28,8 @@ class ProjectsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(title: 'Featured Projects'),
+          SizedBox(height: AppTheme.spaceLg),
+          const ScrollReveal(child: NusukProjectSpotlight()),
           SizedBox(height: AppTheme.spaceLg),
           LayoutBuilder(
             builder: (context, constraints) {
