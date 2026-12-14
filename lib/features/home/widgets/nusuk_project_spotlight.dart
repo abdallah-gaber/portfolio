@@ -23,12 +23,12 @@ class NusukProjectSpotlight extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: AspectRatio(
-              aspectRatio: 820 / 589,
+              aspectRatio: 820 / 673,
               child: Image.asset(
                 'assets/images/nusuk-codes-hub.webp',
                 fit: BoxFit.cover,
                 semanticLabel:
-                    'Nusuk Codes Hub showing its code browser and winners banner',
+                    'Nusuk Codes Hub in dark mode with its code browser and winners banner',
               ),
             ),
           ),
