@@ -135,7 +135,7 @@ class _BioCellLarge extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           'I lead mobile teams and own the full app lifecycle - concept, design, build, deploy, '
-          'and release. 13 years in software means I have shipped apps across Android, iOS, and '
+          'and release. I have shipped apps across Android, iOS, and '
           'Flutter for companies ranging from startups to government-scale digital platforms.',
           style: GoogleFonts.inter(
             color: AppColors.secondaryText(context),
@@ -247,7 +247,7 @@ class _YearsCell extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '13+',
+          '${AppConstants.yearsInSoftware}+',
           style: GoogleFonts.spaceGrotesk(
             color: AppColors.violet,
             fontSize: 36,

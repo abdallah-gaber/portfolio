@@ -9,7 +9,7 @@ class PortfolioData {
         const ExperienceItem(
           company: 'Link Development',
           role: 'Senior Cross Platform Software Technical Lead',
-          period: 'July 2024 – Now',
+          period: 'July 2024 – Present',
           tools: 'Azure Pipeline, Flutter, Dart, Java, Git, Android Studio, Xcode, Microsoft',
           bullets: [
             'Full app lifecycle: concept, design, build, deploy, release.',
@@ -29,14 +29,14 @@ class PortfolioData {
         ),
         const ExperienceItem(
           company: 'Ma3n',
-          role: 'Flutter Senior Developer',
-          period: 'Earlier',
+          role: 'Senior Mobile Developer (Flutter)',
+          period: 'August 2021 – March 2022',
           bullets: [],
         ),
         const ExperienceItem(
           company: 'INTERNeT SOLUTIONS',
-          role: 'Flutter Senior Developer',
-          period: 'Earlier',
+          role: 'Senior Mobile Developer (Flutter)',
+          period: 'February 2020 – August 2021',
           bullets: [],
         ),
         const ExperienceItem(

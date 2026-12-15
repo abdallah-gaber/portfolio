@@ -8,9 +8,17 @@ class AppConstants {
   /// Set to false to hide GitHub from hero (e.g. if you're not active there).
   static const bool showGithubInHero = false;
   static const String linkedInUrl = 'https://www.linkedin.com/in/abdallah--gaber/';
-  /// Direct-download link for CV (Google Drive export).
-  static const String cvDownloadUrl =
-      'https://drive.google.com/uc?export=download&id=1njzUBiAYT-C9OSzOuTGIkOHxHGhwuqKK';
+  static const cvPath = '/cv/';
+  static const cvPdfPath = '/cv/abdallah-gaber-cv.pdf';
+
+  static const _careerStartYear = 2012;
+  static const _careerStartMonth = DateTime.july;
+
+  static int get yearsInSoftware {
+    final today = DateTime.now();
+    final years = today.year - _careerStartYear;
+    return today.month < _careerStartMonth ? years - 1 : years;
+  }
 
   // --- Contact ---
   static const String email = 'abdallah.gaber.ragab@gmail.com';
@@ -19,7 +27,7 @@ class AppConstants {
   // --- Site ---
   static const String siteName = 'Abdallah Gaber';
   static const String siteDescription =
-      'Senior Mobile Team Lead (Flutter). 13 years in software. '
+      'Senior Mobile Team Lead (Flutter). Building software since 2012. '
       'I lead cross-platform teams and ship production apps end-to-end.';
 
   // --- Breakpoints (logical pixels) ---

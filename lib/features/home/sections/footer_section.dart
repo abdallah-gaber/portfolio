@@ -36,6 +36,7 @@ class FooterSection extends StatelessWidget {
               ),
               _FooterLink(label: 'Projects', onTap: () => onNavTap('projects')),
               _FooterLink(label: 'Skills', onTap: () => onNavTap('skills')),
+              _FooterLink(label: 'CV', onTap: () => onNavTap('cv')),
               _FooterLink(label: 'Contact', onTap: () => onNavTap('contact')),
             ],
           ),

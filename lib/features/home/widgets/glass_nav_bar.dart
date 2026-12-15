@@ -12,13 +12,11 @@ class GlassNavBar extends StatelessWidget {
     required this.isDark,
     required this.onThemeToggle,
     required this.onNavTap,
-    required this.onDownloadCv,
   });
 
   final bool isDark;
   final VoidCallback onThemeToggle;
   final void Function(String) onNavTap;
-  final VoidCallback onDownloadCv;
 
   static const _links = [
     ('About', 'about'),
@@ -69,9 +67,9 @@ class GlassNavBar extends StatelessWidget {
                       _NavLink(label: label, onTap: () => onNavTap(id)),
                     const SizedBox(width: 8),
                     TextButton.icon(
-                      onPressed: onDownloadCv,
+                      onPressed: () => onNavTap('cv'),
                       icon: const Icon(
-                        Icons.download_outlined,
+                        Icons.description_outlined,
                         size: 15,
                         color: AppColors.teal,
                       ),
