@@ -17,9 +17,9 @@ See the redesign summary in [docs/redesign-2026.md](docs/redesign-2026.md).
 
 Featured project media currently available in the repo:
 
-### MOC ePalace
+### eSAKAFA
 
-![MOC ePalace screenshot](assets/images/placeholder_moc_epalace.png)
+![eSAKAFA screenshot](assets/images/esakafa-store-screenshot.webp)
 
 ### Hood's Shopper
 

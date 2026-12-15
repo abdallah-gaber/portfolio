@@ -14,7 +14,7 @@ class PortfolioData {
           bullets: [
             'Lead a team of four mobile engineers building and releasing Flutter apps for iOS and Android.',
             'Own mobile architecture and technical decisions, contribute hands-on to feature development, and strengthen code quality through reviews, CI/CD, and mentoring.',
-            'Led mobile delivery and store releases for MOC ePalace.',
+            'Led mobile delivery and store releases for eSAKAFA.',
           ],
         ),
         const ExperienceItem(
@@ -49,7 +49,7 @@ class PortfolioData {
 
   static List<ProjectItem> get featuredProjects => [
         ProjectItem(
-          name: 'MOC ePalace',
+          name: 'eSAKAFA',
           role: 'Technical Lead',
           description: 'A digital cultural platform connecting artists and audiences through exhibitions, events, and rich creative content.',
           techHighlights: [
@@ -59,8 +59,8 @@ class PortfolioData {
             'Team leadership',
           ],
           androidUrl: 'https://play.google.com/store/apps/details?id=com.moc.epalace&hl=en',
-          iosUrl: 'https://apps.apple.com/eg/app/id6756418392?l=ar',
-          imagePath: "assets/images/placeholder_moc_epalace.png",
+          iosUrl: 'https://apps.apple.com/eg/app/esakafa/id6756418392?l=ar',
+          imagePath: "assets/images/esakafa-store-screenshot.webp",
           isFeatured: true,
         ),
         ProjectItem(
