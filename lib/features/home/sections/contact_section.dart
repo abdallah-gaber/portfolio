@@ -53,7 +53,7 @@ class ContactSection extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        "I'm available for freelance, consulting, or full-time opportunities.",
+                        "I'm taking on freelance projects. Tell me what you're building.",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
                           color: AppColors.secondaryText(context),
