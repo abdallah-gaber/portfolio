@@ -8,13 +8,13 @@ class PortfolioData {
   static List<ExperienceItem> get experience => [
         const ExperienceItem(
           company: 'Link Development',
-          role: 'Senior Cross Platform Software Technical Lead',
+          role: 'Senior Cross-Platform Software Technical Lead',
           period: 'July 2024 – Present',
-          tools: 'Azure Pipeline, Flutter, Dart, Java, Git, Android Studio, Xcode, Microsoft',
+          tools: 'Flutter, Dart, Android, iOS, Azure Pipelines, Git',
           bullets: [
-            'Full app lifecycle: concept, design, build, deploy, release.',
-            'Lead cross-platform team; Agile delivery.',
-            'Shipped MOC ePalace (Android + iOS).',
+            'Lead a team of four mobile engineers building and releasing Flutter apps for iOS and Android.',
+            'Own mobile architecture and technical decisions, contribute hands-on to feature development, and strengthen code quality through reviews, CI/CD, and mentoring.',
+            'Led mobile delivery and store releases for MOC ePalace.',
           ],
         ),
         const ExperienceItem(
@@ -144,6 +144,7 @@ class PortfolioData {
     'CI/CD',
     'Azure Pipelines',
     'Mobile Architecture',
-    'Leadership',
+    'Engineering Leadership',
+    'AI-assisted Development',
   ];
 }

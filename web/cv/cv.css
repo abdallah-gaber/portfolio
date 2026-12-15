@@ -180,7 +180,14 @@ h3 { font-weight: 700; font-size: 1.12rem; }
 .timeline .period { margin-bottom: .35rem; }
 .company { margin-top: .28rem; color: var(--accent); font-size: .93rem; font-weight: 650; }
 .detail, .project p, .education, .skills dd { color: var(--muted); }
-.detail { margin-top: .45rem; }
+.detail, .role-points { margin-top: .45rem; }
+.role-points {
+  padding-left: 1.15rem;
+  color: var(--muted);
+  list-style: disc;
+}
+.role-points li + li { margin-top: .3rem; }
+.role-points li::marker { color: var(--accent); }
 .earlier-heading { margin: 1.3rem 0 .55rem; }
 .earlier-list li {
   display: grid;
@@ -252,7 +259,7 @@ h3 { font-weight: 700; font-size: 1.12rem; }
 @media (max-width: 610px) {
   .shell { width: calc(100% - 2rem); }
   .site-bar { display: grid; grid-template-columns: 1fr auto; padding-block: .6rem; }
-  .site-bar nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 1rem; }
+  .site-bar nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: .25rem .8rem; }
   .site-bar nav a { font-size: .82rem; }
   html { scroll-padding-top: 7.5rem; }
   .earlier-list li { grid-template-columns: 1fr; }
@@ -293,7 +300,8 @@ h3 { font-weight: 700; font-size: 1.12rem; }
   .period { font-size: 9pt; }
   .timeline .period { margin-bottom: .7mm; }
   .company { font-size: 10pt; margin-top: .5mm; }
-  .detail { margin-top: .65mm; }
+  .detail, .role-points { margin-top: .65mm; }
+  .role-points li + li { margin-top: .65mm; }
   .earlier-heading { margin: 2.5mm 0 1mm; }
   .earlier-list li {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -304,7 +312,7 @@ h3 { font-weight: 700; font-size: 1.12rem; }
   .earlier-list br { display: none; }
   .earlier-list strong { margin-right: 2mm; }
   .supporting { display: block; break-before: page; }
-  .supporting > section { margin-bottom: 5mm; }
+  .supporting > section { margin-bottom: 4mm; }
   .projects { display: block; }
   .project, .project.featured {
     background: transparent;
