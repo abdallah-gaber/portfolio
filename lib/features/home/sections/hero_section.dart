@@ -78,22 +78,21 @@ class HeroSection extends StatelessWidget {
             const SizedBox(height: 36),
             _StatsRow().animate().fadeIn(delay: 1000.ms),
             const SizedBox(height: 36),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
               children: [
-                if (AppConstants.showGithubInHero) ...[
+                if (AppConstants.showGithubInHero)
                   _SocialChip(
                     icon: Icons.code,
                     label: 'GitHub',
                     onTap: onGithub,
                   ),
-                  const SizedBox(width: 8),
-                ],
                 _SocialChip(
                   icon: Icons.work_outline,
                   label: 'LinkedIn',
                   onTap: onLinkedIn,
                 ),
-                const SizedBox(width: 8),
                 _SocialChip(
                   icon: Icons.email_outlined,
                   label: 'Email',
@@ -335,15 +334,19 @@ class _SocialChip extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => ActionChip(
-    avatar: Icon(icon, size: 16, color: AppColors.secondaryText(context)),
-    label: Text(
-      label,
-      style: TextStyle(color: AppColors.secondaryText(context), fontSize: 12),
-    ),
+  Widget build(BuildContext context) => OutlinedButton.icon(
     onPressed: onTap,
-    backgroundColor: AppColors.surfaceHighColor(context),
-    side: BorderSide(color: AppColors.border(context)),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+    icon: Icon(icon),
+    label: Text(label),
+    style: OutlinedButton.styleFrom(
+      foregroundColor: AppColors.secondaryText(context),
+      backgroundColor: AppColors.surfaceHighColor(context),
+      minimumSize: const Size(0, 32),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      iconSize: 16,
+      textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      side: BorderSide(color: AppColors.border(context)),
+      shape: const StadiumBorder(),
+    ),
   );
 }
