@@ -130,7 +130,7 @@ class _StatusPill extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Text(
-          'Open to new opportunities',
+          'Available for freelance projects',
           style: GoogleFonts.inter(
             color: AppColors.teal,
             fontSize: 12,

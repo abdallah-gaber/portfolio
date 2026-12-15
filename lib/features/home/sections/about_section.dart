@@ -199,7 +199,7 @@ class _AvailabilityCell extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Open to\nnew roles',
+          'Freelance projects',
           style: GoogleFonts.spaceGrotesk(
             color: AppColors.primaryText(context),
             fontSize: 16,
