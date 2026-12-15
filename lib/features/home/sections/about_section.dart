@@ -36,40 +36,42 @@ class _WideBento extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              flex: 3,
-              child: ScrollReveal(delay: 100.ms, child: _BioCellLarge()),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: ScrollReveal(delay: 200.ms, child: _AvailabilityCell()),
-            ),
-          ],
-        ),
+      Table(
+        defaultVerticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
+        columnWidths: const {
+          0: FlexColumnWidth(3),
+          1: FixedColumnWidth(16),
+          2: FlexColumnWidth(),
+        },
+        children: [
+          TableRow(
+            children: [
+              ScrollReveal(delay: 100.ms, child: _BioCellLarge()),
+              const SizedBox.shrink(),
+              ScrollReveal(delay: 200.ms, child: _AvailabilityCell()),
+            ],
+          ),
+        ],
       ),
       const SizedBox(height: 16),
-      IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: ScrollReveal(delay: 300.ms, child: _LocationCell()),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: ScrollReveal(delay: 400.ms, child: _YearsCell()),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              flex: 2,
-              child: ScrollReveal(delay: 500.ms, child: _QuickFactsCell()),
-            ),
-          ],
-        ),
+      Table(
+        defaultVerticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
+        columnWidths: const {
+          1: FixedColumnWidth(16),
+          3: FixedColumnWidth(16),
+          4: FlexColumnWidth(2),
+        },
+        children: [
+          TableRow(
+            children: [
+              ScrollReveal(delay: 300.ms, child: _LocationCell()),
+              const SizedBox.shrink(),
+              ScrollReveal(delay: 400.ms, child: _YearsCell()),
+              const SizedBox.shrink(),
+              ScrollReveal(delay: 500.ms, child: _QuickFactsCell()),
+            ],
+          ),
+        ],
       ),
     ],
   );
@@ -81,14 +83,16 @@ class _NarrowBento extends StatelessWidget {
     children: [
       ScrollReveal(child: _BioCellLarge()),
       const SizedBox(height: 12),
-      Row(
+      Table(
+        defaultVerticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
+        columnWidths: const {1: FixedColumnWidth(12)},
         children: [
-          Expanded(
-            child: ScrollReveal(delay: 100.ms, child: _AvailabilityCell()),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: ScrollReveal(delay: 200.ms, child: _YearsCell()),
+          TableRow(
+            children: [
+              ScrollReveal(delay: 100.ms, child: _AvailabilityCell()),
+              const SizedBox.shrink(),
+              ScrollReveal(delay: 200.ms, child: _YearsCell()),
+            ],
           ),
         ],
       ),
@@ -101,6 +105,11 @@ class _NarrowBento extends StatelessWidget {
 class _BioCellLarge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GlassCard(
+    padding: EdgeInsets.all(
+      MediaQuery.sizeOf(context).width < AppConstants.breakpointTablet
+          ? 22
+          : 28,
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -122,21 +131,23 @@ class _BioCellLarge extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Text(
-              'Abdallah Gaber',
-              style: GoogleFonts.spaceGrotesk(
-                color: AppColors.primaryText(context),
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+            Flexible(
+              child: Text(
+                AppConstants.siteName,
+                style: GoogleFonts.spaceGrotesk(
+                  color: AppColors.primaryText(context),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
         ),
         const SizedBox(height: 16),
         Text(
-          'I lead mobile teams and own the full app lifecycle - concept, design, build, deploy, '
-          'and release. 13 years in software means I have shipped apps across Android, iOS, and '
-          'Flutter for companies ranging from startups to government-scale digital platforms.',
+          'At Link Development, I lead four mobile engineers building Flutter '
+          'apps for iOS and Android. I own mobile architecture and stay hands-on '
+          'through feature development, code review, and mentoring.',
           style: GoogleFonts.inter(
             color: AppColors.secondaryText(context),
             fontSize: 15,
@@ -174,12 +185,14 @@ class _AvailabilityCell extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Text(
-              'Available',
-              style: GoogleFonts.inter(
-                color: AppColors.teal,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+            Flexible(
+              child: Text(
+                'Available',
+                style: GoogleFonts.inter(
+                  color: AppColors.teal,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -219,13 +232,6 @@ class _LocationCell extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        Text(
-          'Egypt',
-          style: GoogleFonts.inter(
-            color: AppColors.mutedText(context),
-            fontSize: 12,
-          ),
-        ),
       ],
     ),
   );
@@ -247,7 +253,7 @@ class _YearsCell extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '13+',
+          '${AppConstants.yearsInSoftware}+',
           style: GoogleFonts.spaceGrotesk(
             color: AppColors.violet,
             fontSize: 36,

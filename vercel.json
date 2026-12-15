@@ -2,11 +2,18 @@
   "buildCommand": "bash vercel-build.sh",
   "outputDirectory": "build/web",
   "rewrites": [
+    { "source": "/cv", "destination": "/cv/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
-    { "source": "/((?!blog(?:/|$)|.*\\.).*)", "destination": "/index.html" }
+    { "source": "/((?!(?:blog|cv)(?:/|$)|.*\\.).*)", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/cv/abdallah-gaber-cv.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "attachment; filename=abdallah-gaber-cv.pdf" }
+      ]
+    },
     {
       "source": "/(apple-app-site-association)",
       "headers": [{ "key": "Content-Type", "value": "application/json" }]

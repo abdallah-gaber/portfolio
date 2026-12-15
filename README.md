@@ -17,9 +17,9 @@ See the redesign summary in [docs/redesign-2026.md](docs/redesign-2026.md).
 
 Featured project media currently available in the repo:
 
-### MOC ePalace
+### eSAKAFA
 
-![MOC ePalace screenshot](assets/images/placeholder_moc_epalace.png)
+![eSAKAFA screenshot](assets/images/esakafa-store-screenshot.webp)
 
 ### Hood's Shopper
 
@@ -64,11 +64,18 @@ cd build/web && python3 -m http.server 8080
 
 ## Configuration (done / optional)
 
-- **Profile & CV:** GitHub, LinkedIn, and CV download URL are set in `lib/core/constants/app_constants.dart`. `showGithubInHero` is `false` (GitHub icon hidden in hero); set to `true` to show it.
+- **Profile & CV:** GitHub, LinkedIn, and the local CV paths are set in `lib/core/constants/app_constants.dart`. `showGithubInHero` is `false` (GitHub icon hidden in hero); set to `true` to show it.
 - **Featured projects:** Descriptions, screenshots (`imagePath`), and store links live in `lib/core/data/portfolio_data.dart` → `featuredProjects`.
 - **Archive projects:** Each item can have `name`, `role`, `androidUrl`, `iosUrl`, and `imagePath` (app icon). Cards show the icon when `imagePath` is set; store links open Play Store / App Store.
 - **SEO:** `web/sitemap.xml` and `web/robots.txt` point to `abdallahgaber.dev`. Update if your domain differs. OG image: `web/og_image.jpg` (referenced in `web/index.html`). Title, description, theme-color, and Twitter Card meta tags are set in `web/index.html`.
 - **Favicon & PWA:** Custom favicons in `web/`: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`. `manifest.json` uses theme `#0B1220` and the android-chrome icons for PWA (no separate maskable icons).
+
+## Updating the CV
+
+Edit `web/cv/index.html` for content and `web/cv/cv.css` for the web and print
+layouts. Serve the `web/` directory, open `/cv/` in Chromium, then print
+to A4 PDF with browser headers and footers disabled. Save the text-selectable
+PDF as `web/cv/abdallah-gaber-cv.pdf` and review both pages before committing.
 
 ## Firebase Analytics
 

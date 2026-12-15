@@ -8,13 +8,13 @@ class PortfolioData {
   static List<ExperienceItem> get experience => [
         const ExperienceItem(
           company: 'Link Development',
-          role: 'Senior Cross Platform Software Technical Lead',
-          period: 'July 2024 – Now',
-          tools: 'Azure Pipeline, Flutter, Dart, Java, Git, Android Studio, Xcode, Microsoft',
+          role: 'Senior Cross-Platform Software Technical Lead',
+          period: 'July 2024 – Present',
+          tools: 'Flutter, Dart, Android, iOS, Azure Pipelines, Git',
           bullets: [
-            'Full app lifecycle: concept, design, build, deploy, release.',
-            'Lead cross-platform team; Agile delivery.',
-            'Shipped MOC ePalace (Android + iOS).',
+            'Lead a team of four mobile engineers building and releasing Flutter apps for iOS and Android.',
+            'Own mobile architecture and technical decisions, contribute hands-on to feature development, and strengthen code quality through reviews, CI/CD, and mentoring.',
+            'Led mobile delivery and store releases for eSAKAFA.',
           ],
         ),
         const ExperienceItem(
@@ -29,14 +29,14 @@ class PortfolioData {
         ),
         const ExperienceItem(
           company: 'Ma3n',
-          role: 'Flutter Senior Developer',
-          period: 'Earlier',
+          role: 'Senior Mobile Developer (Flutter)',
+          period: 'August 2021 – March 2022',
           bullets: [],
         ),
         const ExperienceItem(
           company: 'INTERNeT SOLUTIONS',
-          role: 'Flutter Senior Developer',
-          period: 'Earlier',
+          role: 'Senior Mobile Developer (Flutter)',
+          period: 'February 2020 – August 2021',
           bullets: [],
         ),
         const ExperienceItem(
@@ -49,7 +49,7 @@ class PortfolioData {
 
   static List<ProjectItem> get featuredProjects => [
         ProjectItem(
-          name: 'MOC ePalace',
+          name: 'eSAKAFA',
           role: 'Technical Lead',
           description: 'A digital cultural platform connecting artists and audiences through exhibitions, events, and rich creative content.',
           techHighlights: [
@@ -59,8 +59,8 @@ class PortfolioData {
             'Team leadership',
           ],
           androidUrl: 'https://play.google.com/store/apps/details?id=com.moc.epalace&hl=en',
-          iosUrl: 'https://apps.apple.com/eg/app/id6756418392?l=ar',
-          imagePath: "assets/images/placeholder_moc_epalace.png",
+          iosUrl: 'https://apps.apple.com/eg/app/esakafa/id6756418392?l=ar',
+          imagePath: "assets/images/esakafa-store-screenshot.webp",
           isFeatured: true,
         ),
         ProjectItem(
@@ -144,6 +144,7 @@ class PortfolioData {
     'CI/CD',
     'Azure Pipelines',
     'Mobile Architecture',
-    'Leadership',
+    'Engineering Leadership',
+    'AI-assisted Development',
   ];
 }

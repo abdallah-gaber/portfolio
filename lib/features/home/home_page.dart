@@ -39,8 +39,13 @@ class _HomePageState extends State<HomePage> {
   };
 
   void _scrollTo(String id) {
-    if (id == 'blog') {
-      launchUrl(Uri.base.resolve('/blog/'), webOnlyWindowName: '_self');
+    final pagePath = switch (id) {
+      'blog' => '/blog/',
+      'cv' => AppConstants.cvPath,
+      _ => null,
+    };
+    if (pagePath != null) {
+      launchUrl(Uri.base.resolve(pagePath), webOnlyWindowName: '_self');
       return;
     }
     final ctx = _keys[id]?.currentContext;
@@ -53,9 +58,10 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _downloadCv() {
-    if (!AppConstants.cvDownloadUrl.startsWith('TODO_')) {
-      launchExternalUrl(AppConstants.cvDownloadUrl);
-    }
+    launchUrl(
+      Uri.base.resolve(AppConstants.cvPdfPath),
+      webOnlyWindowName: '_self',
+    );
   }
 
   @override
@@ -85,6 +91,8 @@ class _HomePageState extends State<HomePage> {
                       key: _keys['hero'],
                       child: HeroSection(
                         onViewProjects: () => _scrollTo('projects'),
+                        onViewCv: () => _scrollTo('cv'),
+                        onDownloadCv: _downloadCv,
                         onContact: () => _scrollTo('contact'),
                         onGithub: () =>
                             launchExternalUrl(AppConstants.githubUrl),
@@ -123,7 +131,6 @@ class _HomePageState extends State<HomePage> {
               isDark: widget.isDark,
               onThemeToggle: widget.onThemeToggle,
               onNavTap: _scrollTo,
-              onDownloadCv: _downloadCv,
             ),
           ),
         ],
@@ -142,6 +149,7 @@ class _HomePageState extends State<HomePage> {
           'Projects': 'projects',
           'Skills': 'skills',
           'Blog': 'blog',
+          'View CV': 'cv',
           'Contact': 'contact',
         }.entries)
           ListTile(

@@ -10,12 +10,16 @@ class HeroSection extends StatelessWidget {
   const HeroSection({
     super.key,
     required this.onViewProjects,
+    required this.onViewCv,
+    required this.onDownloadCv,
     required this.onContact,
     required this.onGithub,
     required this.onLinkedIn,
   });
 
   final VoidCallback onViewProjects;
+  final VoidCallback onViewCv;
+  final VoidCallback onDownloadCv;
   final VoidCallback onContact;
   final VoidCallback onGithub;
   final VoidCallback onLinkedIn;
@@ -41,7 +45,8 @@ class HeroSection extends StatelessWidget {
             _KineticHeadline(isNarrow: isNarrow),
             const SizedBox(height: 20),
             Text(
-              '13 years in software · Flutter specialist · Cairo, Egypt',
+              '${AppConstants.yearsInSoftware}+ years in software · '
+              'Flutter specialist · Cairo, Egypt',
               style: GoogleFonts.inter(
                 color: textSub,
                 fontSize: isNarrow ? 16 : 20,
@@ -59,31 +64,35 @@ class HeroSection extends StatelessWidget {
                   filled: true,
                 ),
                 _HeroCta(
-                  label: 'Download CV',
-                  onTap: () => launchExternalUrl(AppConstants.cvDownloadUrl),
+                  label: 'View CV',
+                  onTap: onViewCv,
                   filled: false,
+                ),
+                TextButton.icon(
+                  onPressed: onDownloadCv,
+                  icon: const Icon(Icons.download_outlined, size: 17),
+                  label: const Text('Download PDF'),
                 ),
               ],
             ).animate().fadeIn(delay: 800.ms),
             const SizedBox(height: 36),
             _StatsRow().animate().fadeIn(delay: 1000.ms),
             const SizedBox(height: 36),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
               children: [
-                if (AppConstants.showGithubInHero) ...[
+                if (AppConstants.showGithubInHero)
                   _SocialChip(
                     icon: Icons.code,
                     label: 'GitHub',
                     onTap: onGithub,
                   ),
-                  const SizedBox(width: 8),
-                ],
                 _SocialChip(
                   icon: Icons.work_outline,
                   label: 'LinkedIn',
                   onTap: onLinkedIn,
                 ),
-                const SizedBox(width: 8),
                 _SocialChip(
                   icon: Icons.email_outlined,
                   label: 'Email',
@@ -232,10 +241,10 @@ class _StatsRow extends StatelessWidget {
   Widget build(BuildContext context) => Wrap(
     spacing: 32,
     runSpacing: 16,
-    children: const [
-      _Stat('13+', 'Years Experience'),
-      _Stat('20+', 'Apps Shipped'),
-      _Stat('3+', 'Teams Led'),
+    children: [
+      _Stat('${AppConstants.yearsInSoftware}+', 'Years Experience'),
+      const _Stat('20+', 'Apps Shipped'),
+      const _Stat('3+', 'Teams Led'),
     ],
   );
 }
@@ -325,15 +334,19 @@ class _SocialChip extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => ActionChip(
-    avatar: Icon(icon, size: 16, color: AppColors.secondaryText(context)),
-    label: Text(
-      label,
-      style: TextStyle(color: AppColors.secondaryText(context), fontSize: 12),
-    ),
+  Widget build(BuildContext context) => OutlinedButton.icon(
     onPressed: onTap,
-    backgroundColor: AppColors.surfaceHighColor(context),
-    side: BorderSide(color: AppColors.border(context)),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+    icon: Icon(icon),
+    label: Text(label),
+    style: OutlinedButton.styleFrom(
+      foregroundColor: AppColors.secondaryText(context),
+      backgroundColor: AppColors.surfaceHighColor(context),
+      minimumSize: const Size(0, 32),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      iconSize: 16,
+      textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      side: BorderSide(color: AppColors.border(context)),
+      shape: const StadiumBorder(),
+    ),
   );
 }
